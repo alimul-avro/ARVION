@@ -1,0 +1,72 @@
+name: arvion
+description: "ARVION - offline-first, portable business management software for Windows and Android."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # Local database (SQLite). Drift is used as the executor / transaction manager
+  # on top of an explicitly authored SQL schema (see lib/core/database/schema.dart).
+  drift: ^2.20.2
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Documents and reporting
+  pdf: ^3.11.1
+  printing: ^5.13.1
+  excel: ^4.0.6
+  csv: ^6.0.0
+
+  # Files, backup and integrity
+  file_picker: ^8.1.2
+  archive: ^3.6.1
+  crypto: ^3.0.3
+
+  # Utilities
+  uuid: ^4.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/branding/shared/
+    - assets/icons/
+    - assets/images/
+
+  fonts:
+    - family: ArvionSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: ArvionBengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansBengali-Bold.ttf
+          weight: 700

@@ -1,0 +1,41 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+coverage/
+*.log
+
+# Generated platform build output is recreated by `flutter create` / `flutter build`
+# (see docs/BUILD_GUIDE.md). No absolute paths or machine configuration here.
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/release/
+windows/flutter/ephemeral/
+**/*.g.dart.tmp
+
+# Signing material - never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Local-only artefacts
+*.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Backup files produced while testing
+*.arvion-backup
+*.arvionbackup
+samples/out/
+
+# Generated asset-extraction page (embeds the brand sheet; rebuild with tools/)
+tools/asset_sheet.html
