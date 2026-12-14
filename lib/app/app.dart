@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/branding/brand_logo.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/providers.dart';
+import '../core/services/github_update_service.dart';
 import '../core/theme/app_palette.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/app_tokens.dart';
@@ -59,6 +60,11 @@ class ArvionApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: delegates,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => AutoUpdateGate(
+        repoName: 'ARVION',
+        currentVersion: '1.0.0',
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 
