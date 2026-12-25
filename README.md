@@ -1,41 +1,134 @@
-# ARVION
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alimul-avro/ARVION/main/assets/branding/shared/symbol_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alimul-avro/ARVION/main/assets/branding/shared/symbol_light.png">
+    <img src="https://raw.githubusercontent.com/alimul-avro/ARVION/main/assets/branding/shared/symbol_light.png" width="120" alt="ARVION logo">
+  </picture>
+</p>
 
-Offline-first business management for **Windows desktop** and **Android**, built
-with Flutter. Sales, purchases, inventory, payments, expenses, accounts, reports,
-documents and portable backups — in English and Bangla — with all data stored
-locally in SQLite.
+<h1 align="center">ARVION</h1>
 
-> **Status:** Stage 3 source delivery. The complete application is written, but it
-> has **not been compiled or tested** — the authoring PC has no Flutter SDK. The
-> first run on your machine should be `scripts\Analyze-Project.ps1`; see
-> `DESTINATION_PC_SETUP.md` and `docs/TESTING.md` for exactly what is verified and
-> what is not.
+<p align="center">
+  <strong>Sales, stock and accounts — on your own device.</strong><br>
+  An offline-first business, inventory and accounting app for <strong>Windows desktop</strong> and <strong>Android</strong>.<br>
+  Invoices, purchases, payments, expenses, reports and portable backups — in English and বাংলা, with all data stored locally in SQLite.
+</p>
 
-## What it does
+<p align="center">
+  <a href="https://github.com/alimul-avro/ARVION/releases/latest"><img src="https://img.shields.io/github/v/release/alimul-avro/ARVION?style=flat-square&label=latest%20release&color=007BFF" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Windows-Desktop%20x64-007BFF?style=flat-square&logo=windows11&logoColor=white" alt="Windows desktop x64">
+  <img src="https://img.shields.io/badge/Android-universal%20APK%20build-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android universal APK build">
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Built with Flutter">
+  <img src="https://img.shields.io/badge/Tests-47%20passing-1FA855?style=flat-square" alt="47 tests passing">
+  <img src="https://img.shields.io/badge/Offline--first-local%20SQLite-16233F?style=flat-square" alt="Offline-first with local SQLite">
+</p>
 
-| Area | Highlights |
-|---|---|
-| Dashboard | sales/purchase/profit/dues KPIs, 30-day trend, recent transactions, low stock |
-| Customers & suppliers | profiles, opening balances, derived outstanding, statements, payment history |
-| Products | SKU/barcode, category, unit, purchase & sale price, opening/min stock, services |
-| Inventory | append-only movement ledger, signed adjustments, low-stock alerts, valuation |
-| Sales | invoices with discounts/tax, partial payments, returns that restore stock |
-| Purchases | supplier bills, partial payments, returns that send stock back |
-| Payments | customer/supplier, allocated to a document or on-account, delete rewinds the document |
-| Expenses | categories, paying account, payee, attachment path |
-| Accounts | cash/bank/MFS, transfers, per-account ledger |
-| Reports | nine reports with period filters, export to PDF/CSV/XLSX of exactly the visible rows |
-| Documents | A4 invoice, purchase bill, statements, paginated reports; print or save |
-| Backup | portable `.arvionbackup` (ZIP + `VACUUM INTO` snapshot + SHA-256), validated restore with safety copy |
-| Settings | business profile, theme (light/dark/system), language (EN/BN), currency, numbering, invoice footer/terms, PIN lock |
+<p align="center">
+  <a href="https://github.com/alimul-avro/ARVION/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-007BFF?style=for-the-badge&logo=windows11&logoColor=white" alt="Download ARVION for Windows"></a>
+  <a href="#build-from-source"><img src="https://img.shields.io/badge/Android-Build%20from%20source-1FA855?style=for-the-badge&logo=android&logoColor=white" alt="Build ARVION for Android from source"></a>
+</p>
 
-Money is **integer minor units** everywhere; documents, stock movements,
-payments and audit rows are written in single SQLite transactions.
+<p align="center">
+  <sub>Windows desktop x64 portable zip on GitHub Releases &nbsp;·&nbsp; Android from the same Flutter project &nbsp;·&nbsp; 47/47 tests passing &nbsp;·&nbsp; English &amp; বাংলা</sub>
+</p>
 
-## Quick start
+---
+
+## Preview — UI concept mockups
+
+> These images are high-fidelity UI concept previews rendered from ARVION's brand system, fonts and real screen copy. They are not screenshots of the packaged app.
+
+| Dashboard — Light | Inventory — Dark |
+| :---: | :---: |
+| ![ARVION dashboard in light mode](docs/screenshots/01-dashboard-light.png) | ![ARVION inventory view in dark mode](docs/screenshots/02-inventory-dark.png) |
+
+<p align="center">
+  <img src="docs/screenshots/03-mobile-preview.png" width="760" alt="ARVION mobile dashboard and inventory concept preview">
+</p>
+
+---
+
+## Download & install
+
+Get the newest build from **[GitHub Releases](https://github.com/alimul-avro/ARVION/releases/latest)**.
+
+### Windows desktop (x64, portable)
+
+1. Download `ARVION-v1.0.1-win64-portable.zip`.
+2. Extract the **whole zip** to a folder you like. Keep `arvion.exe`, the DLLs and the `data` folder together. Running `arvion.exe` alone without its sibling files will fail.
+3. Run `arvion.exe`. No installer or admin rights are needed.
+
+- Builds from v1.0.1 check GitHub Releases and can install a new version in one click.
+- If Windows SmartScreen shows a warning, choose **More info → Run anyway** only if you trust the download.
+
+### Android
+
+The Android app is part of the same Flutter project. A prebuilt APK is not attached to GitHub Releases yet. Build it with `scripts/Build-Android.ps1` (see [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)).
+
+> The APK verified in the main PC build (68.0 MB universal, `armeabi-v7a` / `arm64-v8a` / `x86_64`) uses Flutter's default debug signing configuration. Configure a release keystore before distributing it publicly — steps are in [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
+
+---
+
+## Why ARVION?
+
+ARVION keeps the whole shop in one local database: what you bought, what you sold, what is in stock, who owes you money and what the business earned. It works without internet and keeps money in exact integer minor units, so totals never drift.
+
+### Highlights
+
+- **Dashboard that answers first questions.** Sales, purchases, profit and dues at a glance, a 30-day trend, recent transactions and low-stock alerts.
+- **Sales and purchases end to end.** Invoices with discounts and tax, partial payments, and returns that put stock back. Purchases cover supplier bills, partial payments and returns that send stock back.
+- **Inventory as a ledger.** Products with SKU or barcode, category, unit, purchase and sale price, opening and minimum stock, plus services. Every movement is append-only, adjustments are signed, low stock raises an alert and valuation stays current.
+- **Customers, suppliers and payments.** Profiles, opening balances, derived outstanding amounts, statements and payment history. Payments can be allocated to a document or kept on account, and deleting one rewinds the document.
+- **Accounts and expenses.** Cash, bank and MFS accounts with transfers and a per-account ledger; expenses with category, paying account, payee and attachment path.
+- **Reports and documents.** Nine reports with period filters, exported to PDF, CSV or XLSX for exactly the visible rows. A4 invoices, purchase bills, statements and paginated reports can be printed or saved.
+- **Portable encrypted-integrity backups.** `.arvionbackup` archives combine a ZIP container, a `VACUUM INTO` SQLite snapshot and SHA-256 checksums, with validated restore and a safety copy.
+- **Settings that fit the business.** Business profile, light/dark/system theme, English or বাংলা, currency, numbering, invoice footer and terms, and PIN lock.
+- **Stays current.** v1.0.1 adds automatic GitHub Releases update detection and one-click self-update on Windows.
+
+### Windows and Android at a glance
+
+| | Windows desktop (x64) | Android |
+| --- | --- | --- |
+| Package | Portable zip on GitHub Releases | Build from source (universal APK) |
+| Data | Local SQLite database | Local SQLite database |
+| Languages | English, বাংলা | English, বাংলা |
+| Backup | `.arvionbackup` file | `.arvionbackup` file |
+| Updates | Built-in GitHub updater (v1.0.1+) | Rebuild and reinstall |
+
+---
+
+## Project status
+
+- **47 / 47 tests pass** across 9 test files, including a 14-step Windows integration flow: creation, sales, returns, payments, backup, SHA-256 verification and restore round-trip. See [docs/MAIN_PC_TEST_REPORT.md](docs/MAIN_PC_TEST_REPORT.md).
+- The Windows portable release and the Android universal APK (68.0 MB) were built on the main PC. See [docs/MAIN_PC_BUILD_REPORT.md](docs/MAIN_PC_BUILD_REPORT.md).
+- The GitHub release ships the Windows portable build only. Android APKs need a release keystore before public distribution (see above).
+- Feature-by-feature detail: [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md).
+
+---
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, providers, routing and responsive rules |
+| [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Every table, relationship, derived value and integrity rule |
+| [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) | Implemented, partial and not implemented features |
+| [docs/BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md) | Backup format, validation and recovery |
+| [docs/PDF_EXPORT.md](docs/PDF_EXPORT.md) | Documents, fonts, export and the Bengali caveat |
+| [docs/LOCALIZATION.md](docs/LOCALIZATION.md) | String keys, adding languages |
+| [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) | Windows and Android builds, signing, icons |
+| [docs/TESTING.md](docs/TESTING.md) · [docs/MAIN_PC_TEST_REPORT.md](docs/MAIN_PC_TEST_REPORT.md) | Test coverage and the executed results |
+| [docs/MAIN_PC_BUILD_REPORT.md](docs/MAIN_PC_BUILD_REPORT.md) | Main PC release build report |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Build, runtime and data problems |
+| [docs/DEVELOPMENT_PROGRESS.md](docs/DEVELOPMENT_PROGRESS.md) | Phase-by-phase state and known issues |
+
+---
+
+## Build from source
+
+**Requirements:** Flutter SDK, Visual Studio 2022 with **Desktop development with C++** for Windows, and the Android SDK for Android. Full setup notes are in [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
 
 ```powershell
-# from this folder
 .\scripts\Check-Environment.ps1
 .\scripts\Setup-Project.ps1      # generates windows\ and android\, runs pub get
 .\scripts\Analyze-Project.ps1
@@ -43,51 +136,12 @@ payments and audit rows are written in single SQLite transactions.
 flutter run -d windows
 ```
 
-No code generation step is required (`build_runner` is not used).
+No code generation step is required (`build_runner` is not used). Release builds use `scripts/Build-Windows.ps1` and `scripts/Build-Android.ps1`; the 14-step acceptance flow runs with `flutter test integration_test/business_flow_test.dart -d windows -r expanded`.
 
-## Project layout
+## Brand, fonts & license
 
-```
-lib/app/        router, shell, lock screen
-lib/core/       database, theme, branding, localization, services, utils
-lib/features/   one folder per module (screens + repository)
-lib/shared/     reusable widgets and responsive layout
-assets/         brand PNGs, bundled fonts
-docs/           design, architecture, schema, testing, build, PDF, backup, i18n, troubleshooting
-scripts/        8 PowerShell scripts (env check, setup, deps, analyze, test, verify, build win/apk)
-test/           unit, database, widget, pdf
-integration_test/  14-step acceptance flow
-```
+The logo files in `assets/branding/shared/` are the approved Stage 1 artwork, recovered from the supplied identity sheet. The wordmark is typeset in the bundled font because no vector wordmark was supplied — the one documented difference.
 
-## Documentation
+Bundled fonts are Noto Sans and Noto Sans Bengali under the SIL Open Font License 1.1 (see `assets/fonts/`).
 
-| Document | Contents |
-|---|---|
-| `docs/ASSET_AUDIT.md` | supplied assets, what was extracted, what is missing |
-| `docs/DESIGN_IMPLEMENTATION_MAP.md` | approved design → Flutter location |
-| `docs/TECHNICAL_BLUEPRINT.md` | the plan, stack choices and trade-offs |
-| `docs/ARCHITECTURE.md` | layers, providers, routing, responsive rules |
-| `docs/DATABASE_SCHEMA.md` | every table, relationship, derived value, integrity rule |
-| `docs/FEATURE_MATRIX.md` | implemented / partial / not implemented, per feature |
-| `docs/IMPLEMENTATION_ROADMAP.md` | phases and the ordered task list for your PC |
-| `docs/DESIGN_FIDELITY_REPORT.md` | element-by-element fidelity, known differences |
-| `docs/TESTING.md` | what the tests cover and what has actually run |
-| `docs/BUILD_GUIDE.md` | Windows/Android build, signing, icons |
-| `docs/BACKUP_RESTORE.md` | backup format, validation, recovery |
-| `docs/PDF_EXPORT.md` | documents, fonts, export, Bengali caveat |
-| `docs/LOCALIZATION.md` | key system, adding strings/languages |
-| `docs/TROUBLESHOOTING.md` | build, runtime and data problems |
-| `docs/DEVELOPMENT_PROGRESS.md` | phase-by-phase state and known issues |
-| `DESTINATION_PC_SETUP.md` | copy → install → build, step by step |
-
-## Brand
-
-The logo files in `assets/branding/shared/` are the approved Stage 1 artwork,
-recovered from the supplied identity sheet (not redrawn). The wordmark is typeset
-in the bundled font because no vector wordmark was supplied — the one documented
-difference.
-
-## Licence and fonts
-
-Application code: as agreed for the ARVION project. Bundled fonts are Noto Sans
-and Noto Sans Bengali under the SIL Open Font License 1.1 (see `assets/fonts/`).
+ARVION has no open-source license yet. Please open an issue before reusing the code.
