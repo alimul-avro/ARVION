@@ -38,7 +38,7 @@ dependencies:
   crypto: ^3.0.3
 
   # Utilities
-  uuid: ^4.4.2
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:
