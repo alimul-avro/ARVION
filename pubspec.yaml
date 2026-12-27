@@ -23,7 +23,7 @@ dependencies:
   # on top of an explicitly authored SQL schema (see lib/core/database/schema.dart).
   drift: ^2.20.2
   sqlite3_flutter_libs: ^0.5.24
-  path_provider: ^2.1.4
+  path_provider: ^2.1.7
   path: ^1.9.0
 
   # Documents and reporting
