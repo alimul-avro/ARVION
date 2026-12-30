@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/app_version.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/models/business_profile.dart';
@@ -264,7 +265,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text('ARVION 1.0.0',
+                      Text('ARVION $kAppVersion',
                           style: Theme.of(context).textTheme.titleSmall),
                       Text(
                         l10n.t('settings.aboutBody'),

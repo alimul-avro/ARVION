@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/app_version.dart';
 import '../core/branding/brand_logo.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/providers.dart';
@@ -62,7 +63,7 @@ class ArvionApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => AutoUpdateGate(
         repoName: 'ARVION',
-        currentVersion: '1.0.0',
+        currentVersion: kAppVersion,
         child: child ?? const SizedBox.shrink(),
       ),
     );
