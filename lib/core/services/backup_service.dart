@@ -9,6 +9,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
+import '../app_version.dart';
 import '../database/app_database.dart';
 import '../database/schema.dart';
 import '../errors/app_exception.dart';
@@ -82,7 +83,7 @@ class BackupService {
 
   static const String _manifestName = 'manifest.json';
   static const String _databaseName = 'database.sqlite';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = kAppVersion;
 
   Future<Map<String, int>> _counts(AppDatabase db) async {
     Future<int> count(String table) =>

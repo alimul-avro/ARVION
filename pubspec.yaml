@@ -1,7 +1,7 @@
 name: arvion
 description: "ARVION - offline-first, portable business management software for Windows and Android."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.2+2
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
