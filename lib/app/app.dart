@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/app_version.dart';
 import '../core/branding/brand_logo.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/providers.dart';
-import '../core/services/github_update_service.dart';
+import '../core/services/update_widgets.dart';
 import '../core/theme/app_palette.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/app_tokens.dart';
@@ -61,9 +60,8 @@ class ArvionApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: delegates,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => AutoUpdateGate(
-        repoName: 'ARVION',
-        currentVersion: kAppVersion,
+      builder: (context, child) => UpdateGate(
+        bengali: locale.languageCode == 'bn',
         child: child ?? const SizedBox.shrink(),
       ),
     );

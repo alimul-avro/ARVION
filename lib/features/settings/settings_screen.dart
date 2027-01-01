@@ -7,6 +7,7 @@ import '../../core/errors/app_exception.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/models/business_profile.dart';
 import '../../core/providers.dart';
+import '../../core/services/update_widgets.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../shared/layout/responsive.dart';
@@ -255,6 +256,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Expanded(flex: 2, child: _securityCard(l10n, profile)),
                   ],
                 ),
+          const SizedBox(height: AppSpacing.lg),
+          ArvionCard(
+            title: UpdateTexts(bengali: profile.localeCode == 'bn').title,
+            child: UpdateSettings(bengali: profile.localeCode == 'bn'),
+          ),
           const SizedBox(height: AppSpacing.lg),
           ArvionCard(
             child: Row(
