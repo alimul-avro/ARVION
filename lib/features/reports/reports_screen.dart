@@ -148,6 +148,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.reloadAfterSync(_build, (loaded) => setState(() => _future = loaded));
     final AppLocalizations l10n = AppLocalizations.of(context);
     final AppPalette palette = context.palette;
     final BusinessProfile profile = ref.watch(profileValueProvider);

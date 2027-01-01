@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,6 +19,8 @@ import '../features/purchases/purchases_repository.dart';
 import '../features/reports/reports_repository.dart';
 import '../features/sales/sales_repository.dart';
 import 'database/app_database.dart';
+import 'database/arvion_sync.dart';
+import 'local_sync/local_sync.dart';
 import 'models/business_profile.dart';
 import 'services/backup_service.dart';
 import 'services/export_service.dart';
@@ -36,6 +40,48 @@ final Provider<AppDatabase> databaseProvider = Provider<AppDatabase>((Ref ref) {
   ref.watch(databaseRevisionProvider);
   return ref.watch(sessionProvider).database;
 });
+
+/// Encrypted sync with the other devices of the business. Off until the person turns it on.
+final Provider<LocalSync> localSyncProvider = Provider<LocalSync>((Ref ref) {
+  Timer? soon;
+  final LocalSync sync = arvionSync(
+    ref.watch(sessionProvider),
+    onApplied: () {
+      soon ??= Timer(const Duration(milliseconds: 300), () {
+        soon = null;
+        ref.read(syncRevisionProvider.notifier).state++;
+        unawaited(ref.read(profileProvider.notifier).reload());
+      });
+    },
+  );
+  ref.onDispose(() {
+    soon?.cancel();
+    sync.dispose();
+  });
+  unawaited(sync.start());
+  return sync;
+});
+
+/// Bumped when changes from another device arrived.
+final StateProvider<int> syncRevisionProvider = StateProvider<int>((Ref ref) => 0);
+
+extension ReloadAfterSync on WidgetRef {
+  /// Call it in `build`. Loads what the page shows again after changes from another device, and
+  /// keeps the old contents on the screen meanwhile.
+  void reloadAfterSync<T>(
+    Future<T> Function() load,
+    void Function(Future<T> loaded) show,
+  ) {
+    listen<int>(syncRevisionProvider, (int? _, int __) async {
+      try {
+        final T value = await load();
+        if (context.mounted) show(SynchronousFuture<T>(value));
+      } catch (_) {
+        // For example an invoice that was deleted on the other device. The page stays as it is.
+      }
+    });
+  }
+}
 
 final Provider<ProfileRepository> profileRepositoryProvider =
     Provider<ProfileRepository>((Ref ref) => ProfileRepository(ref.watch(databaseProvider)));
@@ -112,6 +158,12 @@ class ProfileController extends AsyncNotifier<BusinessProfile> {
     await ref.read(profileRepositoryProvider).save(profile);
     state = AsyncData(profile);
     ref.read(unlockedProvider.notifier).state = true;
+  }
+
+  /// Reads the profile again after it came from another device. The app stays unlocked.
+  Future<void> reload() async {
+    final BusinessProfile profile = await ref.read(profileRepositoryProvider).load();
+    if (state.hasValue) state = AsyncData(profile);
   }
 
   BusinessProfile get _current => state.valueOrNull ?? const BusinessProfile();

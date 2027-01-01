@@ -65,6 +65,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.reloadAfterSync(_load, (loaded) => setState(() => _future = loaded));
     final AppLocalizations l10n = AppLocalizations.of(context);
     final BusinessProfile profile = ref.watch(profileValueProvider);
     final AppPalette palette = context.palette;

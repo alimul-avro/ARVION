@@ -17,6 +17,7 @@ class ArvionApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(localSyncProvider);
     final AsyncValue<Object?> profile = ref.watch(profileProvider);
     final ThemeMode themeMode = ref.watch(themeModeProvider);
     final Locale locale = ref.watch(localeProvider);

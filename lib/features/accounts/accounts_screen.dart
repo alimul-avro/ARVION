@@ -93,6 +93,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.reloadAfterSync(() => ref.read(accountRepositoryProvider).all(), (loaded) => setState(() => _future = loaded));
     final AppLocalizations l10n = AppLocalizations.of(context);
     final BusinessProfile profile = ref.watch(profileValueProvider);
     final AppPalette palette = context.palette;
