@@ -84,6 +84,24 @@ ARVION is private by default. **It makes no connection until you allow it**, and
 - Android has one network permission for everything. It can't be limited to updates, so the **Internet access** switch is enforced by ARVION itself. The code is in [`app_updater.dart`](lib/core/services/app_updater.dart).
 - On Android, the first update may ask you to allow ARVION to install updates.
 
+## Local sync
+
+Use ARVION on more than one device and keep them equal over your own Wi-Fi or network. **Local sync is off until you turn it on** in Settings. It needs no account, no server and no internet, and works with **Internet access** turned off.
+
+1. Turn on **Local sync** on both devices and leave that page open on the PC.
+2. On the other device, choose the PC from the list. Both show the same 6-digit number.
+3. Compare the numbers and allow it on both. From then on they connect by themselves.
+
+- **Shared:** products, stock, sales, purchases, customers, suppliers, accounts and the business profile.
+- **Stays on each device:** the app lock PIN, language, theme, backups and the audit log.
+- **Encrypted.** Every connection is encrypted with XChaCha20-Poly1305 and keys of its own. Only devices that you allowed can connect, and only from private network addresses. While the switch is off, no port is open and nothing is sent.
+- **Works after a break.** Each device keeps working alone and catches up when they meet again. If both changed the same entry, the newer change counts.
+- At least one of the devices must be a Windows PC, because phones don't wait for connections. Use the same version of ARVION on all of them.
+- **Sync is not a backup.** What you delete on one device is deleted on the others too.
+- When two devices used the same invoice number while they were apart, both invoices stay and one gets `-2` at its end.
+
+The code is in [`local_sync`](lib/core/local_sync/).
+
 ---
 
 ## Why ARVION?
@@ -100,6 +118,7 @@ ARVION keeps the whole shop in one local database: what you bought, what you sol
 - **Reports and documents.** Nine reports with period filters, exported to PDF, CSV or XLSX for exactly the visible rows. A4 invoices, purchase bills, statements and paginated reports can be printed or saved.
 - **Portable encrypted-integrity backups.** `.arvionbackup` archives combine a ZIP container, a `VACUUM INTO` SQLite snapshot and SHA-256 checksums, with validated restore and a safety copy.
 - **Settings that fit the business.** Business profile, light/dark/system theme, English or বাংলা, currency, numbering, invoice footer and terms, and PIN lock.
+- **Your devices, in step.** Optional [local sync](#local-sync) between your own PCs and phones, encrypted and without internet.
 - **Updates on your terms.** Separate switches for internet access and automatic updates, on Windows and Android. Updates are signed.
 
 ### Windows and Android at a glance

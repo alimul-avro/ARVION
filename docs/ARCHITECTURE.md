@@ -137,7 +137,7 @@ reach the user as raw SQL text.
 
 ## 9. Security posture
 
-* Local only, no network calls, no accounts.
+* No accounts and no server. The updater and local sync are the only code that uses a network. Each has its own switch and is off until the person turns it on.
 * PIN gate is a UI lock (SHA-256 with a random salt); the database file itself is
   **not encrypted** — stated in Settings and in BACKUP_RESTORE.md.
 * All SQL is parameterised; table names come from enums, never user input.
