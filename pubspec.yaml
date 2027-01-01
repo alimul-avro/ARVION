@@ -1,7 +1,7 @@
 name: arvion
 description: "ARVION - offline-first, portable business management software for Windows and Android."
 publish_to: "none"
-version: 1.0.2+2
+version: 1.1.0+3
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -39,6 +39,7 @@ dependencies:
 
   # Utilities
   uuid: ^4.4.2
+  cryptography: ^2.9.0
 
 dev_dependencies:
   flutter_test:

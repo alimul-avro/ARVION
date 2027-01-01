@@ -54,18 +54,35 @@ Get the newest build from **[GitHub Releases](https://github.com/alimul-avro/ARV
 
 ### Windows desktop (x64, portable)
 
-1. Download `ARVION-v1.0.1-win64-portable.zip`.
+1. Download `ARVION-v1.1.0-win64-portable.zip`.
 2. Extract the **whole zip** to a folder you like. Keep `arvion.exe`, the DLLs and the `data` folder together. Running `arvion.exe` alone without its sibling files will fail.
 3. Run `arvion.exe`. No installer or admin rights are needed.
 
-- Builds from v1.0.1 check GitHub Releases and can install a new version in one click.
+- Coming from v1.0.1 or older? Update by hand once. From v1.1.0, updates install themselves if you allow it. See [Internet access and updates](#internet-access-and-updates).
 - If Windows SmartScreen shows a warning, choose **More info → Run anyway** only if you trust the download.
 
 ### Android
 
-The Android app is part of the same Flutter project. A prebuilt APK is not attached to GitHub Releases yet. Build it with `scripts/Build-Android.ps1` (see [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)).
+1. Download `ARVION-v1.1.0-android.apk` and open it on your phone. Android asks you to allow the install.
+2. Did you install a copy that you built yourself? It has a different signature, so Android can't replace it. Make a backup in ARVION, uninstall the old copy, install this one and restore the backup.
 
-> The APK verified in the main PC build (68.0 MB universal, `armeabi-v7a` / `arm64-v8a` / `x86_64`) uses Flutter's default debug signing configuration. Configure a release keystore before distributing it publicly — steps are in [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
+To build it yourself, see [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
+
+---
+
+## Internet access and updates
+
+ARVION is private by default. **It makes no connection until you allow it**, and you can turn that off again at any time. Settings has the same three controls on Windows and Android:
+
+| Control | What it does |
+| --- | --- |
+| **Internet access** | Off: ARVION never contacts the internet. On: it contacts only GitHub, for updates only. Your data is never sent. |
+| **Update automatically** | Looks for a new version once a day. Windows installs it when you close ARVION. Android downloads on Wi-Fi only and installs while you aren't using ARVION. |
+| **Check for updates** | Looks now, downloads the new version and shows what changed. |
+
+- Every update must be signed with the project's own key. ARVION refuses a file that is unsigned, changed or damaged, and keeps the old version when an install fails.
+- Android has one network permission for everything. It can't be limited to updates, so the **Internet access** switch is enforced by ARVION itself. The code is in [`app_updater.dart`](lib/core/services/app_updater.dart).
+- On Android, the first update may ask you to allow ARVION to install updates.
 
 ---
 
@@ -83,17 +100,17 @@ ARVION keeps the whole shop in one local database: what you bought, what you sol
 - **Reports and documents.** Nine reports with period filters, exported to PDF, CSV or XLSX for exactly the visible rows. A4 invoices, purchase bills, statements and paginated reports can be printed or saved.
 - **Portable encrypted-integrity backups.** `.arvionbackup` archives combine a ZIP container, a `VACUUM INTO` SQLite snapshot and SHA-256 checksums, with validated restore and a safety copy.
 - **Settings that fit the business.** Business profile, light/dark/system theme, English or বাংলা, currency, numbering, invoice footer and terms, and PIN lock.
-- **Stays current.** v1.0.1 adds automatic GitHub Releases update detection and one-click self-update on Windows.
+- **Updates on your terms.** Separate switches for internet access and automatic updates, on Windows and Android. Updates are signed.
 
 ### Windows and Android at a glance
 
 | | Windows desktop (x64) | Android |
 | --- | --- | --- |
-| Package | Portable zip on GitHub Releases | Build from source (universal APK) |
+| Package | Portable zip on GitHub Releases | Signed APK on GitHub Releases |
 | Data | Local SQLite database | Local SQLite database |
 | Languages | English, বাংলা | English, বাংলা |
 | Backup | `.arvionbackup` file | `.arvionbackup` file |
-| Updates | Built-in GitHub updater (v1.0.1+) | Rebuild and reinstall |
+| Updates | Signed, in the background if you allow it | Signed, in the background if you allow it |
 
 ---
 
