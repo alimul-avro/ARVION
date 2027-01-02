@@ -168,6 +168,19 @@ void main() {
     await _until(() async => phone.sync.replaced && !phone.sync.on);
   });
 
+  test('a phone stays connected in the background and tells what arrived', () async {
+    await pc.onboard('Shop');
+    await phone.onboard('Shop');
+    await connect();
+    await Future<void>.delayed(const Duration(seconds: 2));
+    phone.sync.news.value = null;
+    phone.sync.didChangeAppLifecycleState(AppLifecycleState.paused);
+    await pc.customers.save(const Party(name: 'Karim'));
+    await _until(() async => phone.sync.news.value != null);
+    expect(phone.sync.news.value, (from: pc.sync.deviceName, count: 1));
+    expect(await phone.count('customers'), 1);
+  });
+
   testWidgets('the section fits a narrow phone', (WidgetTester t) async {
     t.view.physicalSize = const Size(340, 700);
     t.view.devicePixelRatio = 1;

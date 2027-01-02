@@ -54,16 +54,16 @@ Get the newest build from **[GitHub Releases](https://github.com/alimul-avro/ARV
 
 ### Windows desktop (x64, portable)
 
-1. Download `ARVION-v1.1.0-win64-portable.zip`.
+1. Download `ARVION-v1.2.0-win64-portable.zip`.
 2. Extract the **whole zip** to a folder you like. Keep `arvion.exe`, the DLLs and the `data` folder together. Running `arvion.exe` alone without its sibling files will fail.
 3. Run `arvion.exe`. No installer or admin rights are needed.
 
-- Coming from v1.0.1 or older? Update by hand once. From v1.1.0, updates install themselves if you allow it. See [Internet access and updates](#internet-access-and-updates).
+- Coming from v1.0.1 or older? Update by hand once. From v1.2.0, updates install themselves if you allow it. See [Internet access and updates](#internet-access-and-updates).
 - If Windows SmartScreen shows a warning, choose **More info → Run anyway** only if you trust the download.
 
 ### Android
 
-1. Download `ARVION-v1.1.0-android.apk` and open it on your phone. Android asks you to allow the install.
+1. Download `ARVION-v1.2.0-android.apk` and open it on your phone. Android asks you to allow the install.
 2. Did you install a copy that was built on the owner's PC? This one replaces it and keeps your data. Make a backup in ARVION first anyway.
 
 To build it yourself, see [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
@@ -95,6 +95,7 @@ Use ARVION on more than one device and keep them equal over your own Wi-Fi or ne
 - **Shared:** products, stock, sales, purchases, customers, suppliers, accounts and the business profile.
 - **Stays on each device:** the app lock PIN, language, theme, backups and the audit log.
 - **Encrypted.** Every connection is encrypted with XChaCha20-Poly1305 and keys of its own. Only devices that you allowed can connect, and only from private network addresses. While the switch is off, no port is open and nothing is sent.
+- **Stays connected.** ARVION can keep syncing in the background: in the tray on the PC, with a quiet notification on the phone. A small notice shows when changes arrive. With an app lock, the PIN is asked again when you open the window.
 - **Works after a break.** Each device keeps working alone and catches up when they meet again. If both changed the same entry, the newer change counts.
 - At least one of the devices must be a Windows PC, because phones don't wait for connections. Use the same version of ARVION on all of them.
 - **Sync is not a backup.** What you delete on one device is deleted on the others too.
