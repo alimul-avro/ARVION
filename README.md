@@ -17,22 +17,41 @@
 <p align="center">
   <a href="https://github.com/alimul-avro/ARVION/releases/latest"><img src="https://img.shields.io/github/v/release/alimul-avro/ARVION?style=flat-square&label=latest%20release&color=007BFF" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows-Desktop%20x64-007BFF?style=flat-square&logo=windows11&logoColor=white" alt="Windows desktop x64">
-  <img src="https://img.shields.io/badge/Android-universal%20APK%20build-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android universal APK build">
+  <img src="https://img.shields.io/badge/Android-signed%20APK-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Signed Android APK">
   <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Built with Flutter">
-  <img src="https://img.shields.io/badge/Tests-47%20passing-1FA855?style=flat-square" alt="47 tests passing">
+  <img src="https://img.shields.io/badge/Tests-62%20passing-1FA855?style=flat-square" alt="62 tests passing">
   <img src="https://img.shields.io/badge/Offline--first-local%20SQLite-16233F?style=flat-square" alt="Offline-first with local SQLite">
 </p>
 
 <p align="center">
   <a href="https://github.com/alimul-avro/ARVION/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-007BFF?style=for-the-badge&logo=windows11&logoColor=white" alt="Download ARVION for Windows"></a>
-  <a href="#build-from-source"><img src="https://img.shields.io/badge/Android-Build%20from%20source-1FA855?style=for-the-badge&logo=android&logoColor=white" alt="Build ARVION for Android from source"></a>
+  <a href="https://github.com/alimul-avro/ARVION/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Android-1FA855?style=for-the-badge&logo=android&logoColor=white" alt="Download ARVION for Android"></a>
 </p>
 
 <p align="center">
-  <sub>Windows desktop x64 portable zip on GitHub Releases &nbsp;·&nbsp; Android from the same Flutter project &nbsp;·&nbsp; 47/47 tests passing &nbsp;·&nbsp; English &amp; বাংলা</sub>
+  <sub>Windows portable zip and signed Android APK &nbsp;·&nbsp; 62/62 tests passing &nbsp;·&nbsp; English &amp; বাংলা</sub>
 </p>
 
 ---
+
+<!-- intro:start -->
+## Meet ARVION
+
+ARVION runs a whole shop from one app. Purchases, sales, stock, dues and profit sit in one local database, so the numbers always agree, even with no internet.
+
+<table>
+<tr>
+<td width="33%" valign="top"><strong>Sell in moments</strong><br />Invoices with discounts, tax, partial payments and returns that put stock back.</td>
+<td width="33%" valign="top"><strong>Stock you can trust</strong><br />Every movement is kept like a ledger, and low stock raises an alert.</td>
+<td width="33%" valign="top"><strong>Know who owes what</strong><br />Customer and supplier statements, and cash, bank and mobile banking accounts.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><strong>Nine clear reports</strong><br />Sales, profit, stock and dues for any period, as PDF, CSV or XLSX.</td>
+<td width="33%" valign="top"><strong>In step on every device</strong><br />Encrypted sync between your own PCs and phones over your own Wi-Fi. No account, no server. Off until you turn it on.</td>
+<td width="33%" valign="top"><strong>Private, and up to date</strong><br />No connection until you allow it. Signed updates can install by themselves.</td>
+</tr>
+</table>
+<!-- intro:end -->
 
 <!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
 ## What's new in v1.2.0
@@ -179,7 +198,7 @@ ARVION keeps the whole shop in one local database: what you bought, what you sol
 
 ## Project status
 
-- **47 / 47 tests pass** across 9 test files, including a 14-step Windows integration flow: creation, sales, returns, payments, backup, SHA-256 verification and restore round-trip. See [docs/MAIN_PC_TEST_REPORT.md](docs/MAIN_PC_TEST_REPORT.md).
+- **62 / 62 tests pass**, including a 14-step Windows integration flow: creation, sales, returns, payments, backup, SHA-256 verification and restore round-trip. See [docs/MAIN_PC_TEST_REPORT.md](docs/MAIN_PC_TEST_REPORT.md).
 - The Windows portable release and the Android universal APK (68.0 MB) were built on the main PC. See [docs/MAIN_PC_BUILD_REPORT.md](docs/MAIN_PC_BUILD_REPORT.md).
 - The GitHub release ships the Windows portable build only. Android APKs need a release keystore before public distribution (see above).
 - Feature-by-feature detail: [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md).
