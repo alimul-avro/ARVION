@@ -1,0 +1,30 @@
+{
+ "tag": "v1.2.0",
+ "day": "2027-01-02T10:09:54Z",
+ "notes": [
+  "Local sync. Your own PCs and Android phones keep each other up to date over your Wi-Fi or network, encrypted, without internet or an account. It is off until you turn it on in Settings, and you allow each new device on both sides after comparing a 6-digit number.",
+  "Stays connected. Sync can go on in the tray on the PC and behind a quiet notification on the phone. You can turn this off.",
+  "Internet access switch. ARVION makes no connection until you allow it. You can turn it off again in Settings at any time, on Windows and Android. It contacts only GitHub, for updates only, and never sends your data.",
+  "Update automatically. If you allow it, ARVION looks for a new version once a day and installs it while you aren't using it: when you close it on Windows, and in the background on Android (on Wi-Fi only).",
+  "Check for updates. One button looks now, downloads the new version and shows what changed.",
+  "Signed updates. ARVION installs an update only when it is signed with the project's own key, and keeps the old version if anything goes wrong.",
+  "Android app. This is the first release with a ready APK."
+ ],
+ "files": [
+  {
+   "name": "ARVION-v1.2.0-android.apk",
+   "url": "https://github.com/alimul-avro/ARVION/releases/download/v1.2.0/ARVION-v1.2.0-android.apk",
+   "size": 49990682
+  },
+  {
+   "name": "ARVION-v1.2.0-win64-portable.zip",
+   "url": "https://github.com/alimul-avro/ARVION/releases/download/v1.2.0/ARVION-v1.2.0-win64-portable.zip",
+   "size": 19590937
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "url": "https://github.com/alimul-avro/ARVION/releases/download/v1.2.0/SHA256SUMS.txt",
+   "size": 290
+  }
+ ]
+}
