@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:arvion/core/local_sync/local_sync.dart';
 import 'package:arvion/core/local_sync/local_sync_widgets.dart';
@@ -40,6 +41,9 @@ class _Device {
 
   Future<int> count(String table) => session.database.scalarInt('SELECT COUNT(*) AS value FROM $table');
 
+  /// The same on both devices once everything has arrived.
+  Future<int> versions() => session.database.scalarInt('SELECT SUM(updated) AS value FROM sync_rows');
+
   Future<void> onboard(String name, {String locale = 'en'}) async {
     await accounts.save(const Account(name: 'Cash'));
     await profiles.save(
@@ -73,13 +77,27 @@ Future<void> _until(Future<bool> Function() ok) async {
   }
 }
 
+/// Free for TCP and UDP. Windows keeps whole ranges of ports for itself, for each of the two apart.
+Future<int> _freePort() async {
+  for (int wanted = 0;; wanted = 20000 + Random().nextInt(20000)) {
+    int port = wanted;
+    try {
+      final ServerSocket tcp = await ServerSocket.bind('127.0.0.1', wanted);
+      port = tcp.port;
+      await tcp.close();
+      (await RawDatagramSocket.bind('127.0.0.1', port, reuseAddress: false)).close();
+      return port;
+    } on SocketException catch (e) {
+      debugPrint('Port $port is not free: ${e.osError}');
+    }
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late _Device pc, phone;
   setUp(() async {
-    final ServerSocket s = await ServerSocket.bind('127.0.0.1', 0);
-    final int port = s.port;
-    await s.close();
+    final int port = await _freePort();
     pc = _Device(false, port);
     phone = _Device(true, port);
   });
@@ -164,6 +182,8 @@ void main() {
     await connect();
     await phone.onboard('Shop');
     await _until(() async => await pc.count('business_profile') == 1);
+    // The first exchange goes both ways. Rows that still come in would count the number up again.
+    await _until(() async => await phone.versions() == await pc.versions());
     await phone.session.database.customStatement('UPDATE sync_state SET v=0');
     await _until(() async => phone.sync.replaced && !phone.sync.on);
   });
