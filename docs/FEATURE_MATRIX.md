@@ -53,7 +53,7 @@ here — see `docs/TESTING.md`).
 | 43 | App lock (PIN, SHA-256 + salt) | Implemented, unverified; documented as *not* encryption | `lock_screen.dart`, `ProfileController` |
 | 44 | Audit trail on financial mutations | Implemented | `AppDatabase.log` + repositories |
 | 45 | Role/permission architecture | Not implemented (single local user; documented) | — |
-| 46 | Multi-device sync / cloud | Not implemented (local only by design) | — |
+| 46 | Multi-device sync | Implemented on the local network, encrypted, off by default. No cloud by design | `lib/core/local_sync/`, `lib/core/database/arvion_sync.dart` |
 | 47 | Android launcher icon from the approved tile | Partial (PNG assets extracted; no icon-generation config committed) | `assets/icons/` |
 | 48 | Automated tests | Written (unit, database, widget, PDF, integration); **not executed here** | `test/`, `integration_test/` |
 

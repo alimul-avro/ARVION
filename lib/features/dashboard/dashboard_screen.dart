@@ -21,6 +21,7 @@ import 'widgets/sales_trend_chart.dart';
 /// 0 = this month, 1 = last 30 days, 2 = this year.
 final AutoDisposeFutureProviderFamily<DashboardData, int> dashboardProvider =
     FutureProvider.autoDispose.family<DashboardData, int>((Ref ref, int range) {
+  ref.listen(syncRevisionProvider, (_, __) => ref.invalidateSelf());
   final DateTime now = DateTime.now();
   final DateTime from = switch (range) {
     0 => DateFormats.startOfMonth(now),

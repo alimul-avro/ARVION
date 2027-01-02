@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/app_version.dart';
 import '../../core/errors/app_exception.dart';
+import '../../core/local_sync/local_sync_widgets.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/models/business_profile.dart';
 import '../../core/providers.dart';
@@ -256,6 +257,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Expanded(flex: 2, child: _securityCard(l10n, profile)),
                   ],
                 ),
+          const SizedBox(height: AppSpacing.lg),
+          ArvionCard(
+            child: LocalSyncSettings(
+              ref.watch(localSyncProvider),
+              bengali: profile.localeCode == 'bn',
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           ArvionCard(
             title: UpdateTexts(bengali: profile.localeCode == 'bn').title,

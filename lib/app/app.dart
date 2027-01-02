@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/branding/brand_logo.dart';
+import '../core/local_sync/local_sync.dart';
+import '../core/local_sync/local_sync_widgets.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/providers.dart';
 import '../core/services/update_widgets.dart';
@@ -17,6 +19,7 @@ class ArvionApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final LocalSync sync = ref.watch(localSyncProvider);
     final AsyncValue<Object?> profile = ref.watch(profileProvider);
     final ThemeMode themeMode = ref.watch(themeModeProvider);
     final Locale locale = ref.watch(localeProvider);
@@ -62,7 +65,11 @@ class ArvionApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => UpdateGate(
         bengali: locale.languageCode == 'bn',
-        child: child ?? const SizedBox.shrink(),
+        child: SyncNotice(
+          sync,
+          bengali: locale.languageCode == 'bn',
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }
