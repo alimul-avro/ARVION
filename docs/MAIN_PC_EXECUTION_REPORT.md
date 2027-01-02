@@ -25,7 +25,7 @@ and a physical **Android 16 phone (`M2101K6I`)**.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Wireless ADB detection & connection | **Verified** | Paired workstation (`ADHUNIK`) connected cleanly via mDNS wireless debugging |
+| Wireless ADB detection & connection | **Verified** | Paired workstation connected cleanly via mDNS wireless debugging |
 | Release APK install (`adb install -r`) | **Verified** | `Performing Streamed Install` → `Success` (exit code `0`) |
 | Cold launch (`com.arvion.arvion/.MainActivity`) | **Verified** | `Status: ok`, `LaunchState: COLD`, `TotalTime: 1317ms` |
 | Stability & logcat check | **Verified** | Process remained alive; zero `AndroidRuntime:E` or `flutter:E` errors in `logcat` |

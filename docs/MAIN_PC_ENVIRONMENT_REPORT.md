@@ -59,7 +59,7 @@ No SDK downgrade or reinstallation was required.
 | Windows Desktop | `windows` | `windows-x64` | Windows 11 (`10.0.26300.10075`) |
 | Android Phone (Wireless ADB) | `M2101K6I` (`sweetin`, wireless TLS mDNS) | `android-arm64` | Android 16 (API 36) |
 
-The Android device was already paired with this workstation (`ADHUNIK`) over Wi-Fi wireless debugging and detected automatically by `adb` and `flutter devices`.
+The Android device was already paired with this workstation over Wi-Fi wireless debugging and detected automatically by `adb` and `flutter devices`.
 
 ---
 
