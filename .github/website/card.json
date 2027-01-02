@@ -1,0 +1,16 @@
+{
+  "description": "Runs a whole shop on Windows and Android: invoices, purchases, stock, dues, expenses and nine reports. Works offline, and syncs your own devices over Wi-Fi, encrypted.",
+  "tagline": "Run a whole shop from one app, even with no internet.",
+  "tags": [
+    "Flutter",
+    "Dart",
+    "SQLite"
+  ],
+  "logo": "assets/icons/arvion_icon.png",
+  "colors": [
+    "#1473e6",
+    "#0a1d42"
+  ],
+  "pc": ".github/website/pc.webp",
+  "phone": ".github/website/phone.webp"
+}
